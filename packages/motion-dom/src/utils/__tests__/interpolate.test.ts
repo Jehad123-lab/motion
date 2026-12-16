@@ -73,6 +73,23 @@ test("interpolate - reverse complex", () => {
     expect(a(200)).toBe(1000)
 })
 
+test("interpolate - reverse with ease", () => {
+    const ease = (p: number) => p * p
+    const a = interpolate([100, 0], [0, 100], { ease })
+    expect(a(100)).toBe(0)
+    expect(a(75)).toBe(6.25)
+    expect(a(25)).toBe(56.25)
+    expect(a(0)).toBe(100)
+})
+
+test("interpolate - reverse with ease array", () => {
+    const a = interpolate([200, 100, 0], [0, 100, 200], {
+        ease: [(p: number) => p * p, (p: number) => p],
+    })
+    expect(a(175)).toBe(6.25)
+    expect(a(50)).toBe(150)
+})
+
 test("interpolate complex strings", () => {
     const a = interpolate(
         [0, 1, 2],

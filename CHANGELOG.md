@@ -4,6 +4,12 @@ Motion adheres to [Semantic Versioning](http://semver.org/).
 
 Undocumented APIs should be considered internal and may change without warning.
 
+## Unreleased
+
+### Fixed
+
+-   `interpolate`: Reverse easing when the input range is reversed, so eased values map from the correct end of each segment.
+
 ## [15.0.3] 2026-12-11
 
 ### Changed
